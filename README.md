@@ -45,6 +45,22 @@ Fixed noise seeds, so the commands below regenerate every CSV in `results/` exac
 | `simplify_poster_text.py` | Plain-language rewrite of the technical poster sections |
 | `build_editable_poster.py`, `poster_icons.py` | Alternative poster layout with pipeline icons |
 | `test_ds024_geom.py`, `test_field_path.py` | Tests of the `.DZT` reading path on simulated lines with the geometry of the GPRbase ds024 survey (no ds024 data used) |
+| [`FORMULAS.md`](FORMULAS.md) | Plain-sheet mathematical formulas for every program in the repository, paired with exact Lean 4 theorem names |
+| [`lean/`](lean/), [`tests/run_lean.sh`](tests/run_lean.sh) | Machine-checked Lean 4 (`v4.36.0` + `mathlib`) formal proofs and foundational-axiom audit for all 40 theorems |
+
+## Mathematical Formulas & Lean 4 Proofs
+Every equation used across the simulation, conditioning, slanted-hyperbola velocity inversion, Stolt $f\text{–}k$ migration, 2.5D strike interpolation, 3D metrology, and poster layout scripts is documented on a single reference sheet in [`FORMULAS.md`](FORMULAS.md) and formally proved in [`lean/Gpr3d/`](lean/Gpr3d):
+
+- `Gpr3d/WaveKinematics.lean` — phase velocity, two-way depth, permittivity-mismatch depth scaling, sensitivity-table rescaling, crown-to-invert echo-delay pipe radius, and fill-corrected vertical height.
+- `Gpr3d/SyntheticGeometry.lean` — zero-phase Ricker wavelet normalization/symmetry, slanted-pipe minimum Euclidean horizontal distance (`IsLeast`), cylinder crown range, dewow DC invariance, background layer cancellation, SEC gain bound, and zigzag scan reversal involutions.
+- `Gpr3d/HyperbolaVelocity.lean` — exact slanted diffraction hyperbola, apparent velocity inflation $v\sqrt{1+s^2}$, naive permittivity bias $\varepsilon_r/(1+s^2)$, and crossing-angle depth overestimation $1/\cos\theta$.
+- `Gpr3d/StoltMigration.lean` — exploding-reflector dispersion, exact calculus derivative $\partial\omega/\partial k_z$ (`HasDerivAt`) for the Stolt Jacobian, spatial Nyquist anti-aliasing bound, quarter-wavelength resolution, 2.5D strike alignment, and Varimax bounds ($1 \le V(e) \le N$).
+- `Gpr3d/PosterLayout.lean` — distortion-free `fit_box` / `picture_fit` aspect-ratio preservation, tight bounding-box containment, multi-seed mean error bound, and Gabor pulse envelope bound.
+
+To compile all Lean 4 proofs and run the axiom audit locally (requires [`elan`](https://github.com/leanprover/elan)):
+
+    (cd lean && lake exe cache get)
+    bash tests/run_lean.sh
 
 ## Method in brief
 1. Clean the scans: align time zero to the ground surface, remove slow drift and flat layers.

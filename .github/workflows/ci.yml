@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4 proofs & axiom audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: lean/.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+      - name: Install elan and fetch prebuilt mathlib cache
+        run: |
+          if ! command -v elan >/dev/null 2>&1 && [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [ ! -d lean/.lake/packages/mathlib ]; then
+            mkdir -p lean/.lake/packages
+            git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4 lean/.lake/packages/mathlib
+          fi
+          (cd lean && lake exe cache get)
+      - name: Build Lean 4 proofs and audit foundational axioms
+        run: bash tests/run_lean.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-results-${{ github.sha }}
+          path: results/lean_*.txt
+
+  python-smoke:
+    name: Python geometry & field-ingestion tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run field-ingestion and ds024 geometry verification
+        run: |
+          python test_field_path.py
+          python test_ds024_geom.py

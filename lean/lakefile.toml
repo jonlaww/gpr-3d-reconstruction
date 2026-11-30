@@ -1,0 +1,10 @@
+name = "gpr_3d_lean"
+defaultTargets = ["Gpr3d"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Gpr3d"
