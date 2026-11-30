@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+poster_assets/
+field_assets/
+test_dzt/
+*.pdf
+poster_v2.pptx
+poster_v3.pptx

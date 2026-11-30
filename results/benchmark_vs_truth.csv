@@ -1,0 +1,11 @@
+Method,Feature,Depth_err_cm,Width_err_cm,Height_err_cm,Depth_m,Width_m,Height_m
+No migration (dense),Pipe,,,,,,
+No migration (dense),Void,2.9,0.3,2.2,1.379,0.483,0.258
+2D Stolt per line (dense),Pipe,0.2,6.2,0.4,0.948,0.258,0.324
+2D Stolt per line (dense),Void,1.9,3.8,1.1,1.369,0.518,0.291
+3D Stolt (dense 0.04 m),Pipe,0.2,10.2,0.4,0.948,0.218,0.324
+3D Stolt (dense 0.04 m),Void,1.9,2.5,1.1,1.369,0.505,0.291
+"3D Stolt on spline lines (1 m, original)",Pipe,0.9,0.1,1.25,0.959,0.319,0.307
+"3D Stolt on spline lines (1 m, original)",Void,2.9,0.8,5.5,1.379,0.488,0.225
+2.5D: 2D Stolt + envelope interp (1 m),Pipe,0.9,0.1,0.4,0.959,0.321,0.324
+2.5D: 2D Stolt + envelope interp (1 m),Void,1.9,1.7,1.1,1.369,0.497,0.291
